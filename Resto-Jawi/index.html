@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="jv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resto Jawi - Warung Kuliner Khas Tanah Jawa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel warna */
+        :root {
+            --warna-coklat: #8B4513;
+            --warna-emas: #D4AF37;
+            --warna-krem: #F5F5DC;
+            --warna-coklat-muda: #A0522D;
+            --warna-hitam: #2C2C2C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--warna-krem);
+            color: var(--warna-hitam);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Animasi fade in */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Header dan Navigasi */
+        header {
+            background: linear-gradient(to right, var(--warna-coklat), var(--warna-coklat-muda));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .logo span {
+            color: var(--warna-emas);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--warna-emas);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--warna-emas);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 2.5s ease-out;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--warna-emas);
+            color: var(--warna-hitam);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            animation: fadeIn 3s ease-out;
+        }
+        
+        .btn:hover {
+            background-color: #c19b2a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Section Umum */
+        section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--warna-coklat);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--warna-emas);
+        }
+        
+        /* Tentang Kami */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--warna-coklat);
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .menu-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .menu-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--warna-coklat);
+        }
+        
+        .menu-item p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--warna-coklat-muda);
+            font-size: 1.2rem;
+        }
+        
+        /* Fasilitas */
+        .facilities {
+            background-color: var(--warna-coklat);
+            color: white;
+        }
+        
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .facility-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            transition: transform 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .facility-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .facility-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .facility-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--warna-emas);
+            transition: transform 0.3s;
+        }
+        
+        .facility-item:hover .facility-icon {
+            transform: scale(1.2);
+        }
+        
+        .facility-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Kontak */
+        .contact-content {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .contact-info, .contact-form {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--warna-coklat);
+        }
+        
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-details p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--warna-coklat);
+        }
+        
+        .map {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .map:hover {
+            transform: scale(1.02);
+        }
+        
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--warna-coklat);
+            box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.2);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--warna-hitam);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--warna-emas);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--warna-emas);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--warna-emas);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--warna-krem);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-spinner {
+            width: 80px;
+            height: 80px;
+            border: 5px solid var(--warna-coklat-muda);
+            border-top: 5px solid var(--warna-emas);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Resto <span>Jawi</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Njawi</a></li>
+                        <li><a href="#about">Babagan Resto</a></li>
+                        <li><a href="#menu">Dhaharan</a></li>
+                        <li><a href="#facilities">Prasarana</a></li>
+                        <li><a href="#contact">Sambetan</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Rasakna Rasa Asline Jawi</h2>
+                <p>Ngicipi keautentikan rasa kuliner Jawa ing tengah-tengah kaanan sing nyaman lan nggumunake. Resto Jawi nggawa warisan kuliner Jawa kanthi cita rasa sing njlimet lan tradhisional.</p>
+                <a href="#menu" class="btn">Pirsani Dhaharan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Babagan Resto</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nguri-uri Budaya Jawa liwat Rasa</h3>
+                    <p>Resto Jawi didegake kanthi tujuan kanggo nguri-uri lan ngembangake warisan kuliner Tanah Jawa. Kita percaya yen panganan iku dudu mung kabutuhan, nanging uga budaya sing kudu dilestarekake.</p>
+                    <p>Kabeh bahan-bahan sing digunakake dipilih kanthi teliti, resep-resep turun temurun, lan cara masak sing tradhisional dijaga supaya rasa asli Jawa tetep bisa dirasakake dening para tamu.</p>
+                    <p>Ing Resto Jawi, sampeyan ora mung mangan, nanging uga nglakoni pengalaman budaya Jawa sing ora bisa dilalekake.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Interior Resto Jawi">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dhaharan Khas Jawi</h2>
+            </div>
+            <div class="menu-grid">
+                <!-- Item Menu 1 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1592&q=80" alt="Gudeg">
+                    <div class="menu-item-content">
+                        <h3>Gudeg Jogja</h3>
+                        <p>Gudeg khas Yogyakarta kanthi nangka muda dimasak alon-alon karo gula jawa lan santen, disajikake karo areh, pitik, endhog, lan sambel goreng krecek.</p>
+                        <div class="price">Rp 35.000</div>
+                    </div>
+                </div>
+                
+                <!-- Item Menu 2 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Soto">
+                    <div class="menu-item-content">
+                        <h3>Soto Kudus</h3>
+                        <p>Soto ayam khas Kudus kanthi kuah bening sing gurih, disajikake karo suwiran ayam, tauge, soun, lan sambel.</p>
+                        <div class="price">Rp 28.000</div>
+                    </div>
+                </div>
+                
+                <!-- Item Menu 3 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1854&q=80" alt="Rawon">
+                    <div class="menu-item-content">
+                        <h3>Rawon Nguling</h3>
+                        <p>Sup daging sapi khas Jawa Timur kanthi kuah peteng saka wiji kluwak, disajikake karo tauge, sambel terasi, lan kerupuk udang.</p>
+                        <div class="price">Rp 32.000</div>
+                    </div>
+                </div>
+                
+                <!-- Item Menu 4 -->
+                <div class="menu-item">
+                    <img src="img/opor-ayam.jpg" alt="Opor">
+                    <div class="menu-item-content">
+                        <h3>Opor Ayam</h3>
+                        <p>Opor ayam khas Jawa Tengah kanthi kuah putih gurih saka santen lan rempah-rempah pilihan, biasane disajikake nalika lebaran.</p>
+                        <div class="price">Rp 30.000</div>
+                    </div>
+                </div>
+                
+                <!-- Item Menu 5 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Pecel">
+                    <div class="menu-item-content">
+                        <h3>Pecel Madiun</h3>
+                        <p>Salad sayuran Jawa kanthi bumbu kacang pedhes sing khas, disajikake karo nasi, rempeyek, lan lauk pilihan.</p>
+                        <div class="price">Rp 25.000</div>
+                    </div>
+                </div>
+                
+                <!-- Item Menu 6 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Rendang">
+                    <div class="menu-item-content">
+                        <h3>Rendang Jawa</h3>
+                        <p>Daging sapi dimasak alon-alon nganti empuk karo santen lan rempah-rempah Jawa sing wangi, ngasilake rasa sing sugih lan kompleks.</p>
+                        <div class="price">Rp 45.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section id="facilities" class="facilities">
+        <div class="container">
+            <div class="section-title">
+                <h2>Prasarana</h2>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-item">
+                    <div class="facility-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Panggonan Nyaman</h3>
+                    <p>Desain interior Jawa klasik kanthi panggonan sing nyaman lan privasi kanggo kulawarga utawa rombongan.</p>
+                </div>
+                
+                <div class="facility-item">
+                    <div class="facility-icon"><i class="fas fa-music"></i></div>
+                    <h3>Musik Tradhisional</h3>
+                    <p>Ngiringi mangan sampeyan kanthi alunan gamelan lan tembang Jawa sing nyejukkan ati.</p>
+                </div>
+                
+                <div class="facility-item">
+                    <div class="facility-icon"><i class="fas fa-parking"></i></div>
+                    <h3>Area Parkir Ample</h3>
+                    <p>Area parkir sing aman lan jembar kanggo kendaraan roda loro lan papat.</p>
+                </div>
+                
+                <div class="facility-item">
+                    <div class="facility-icon"><i class="fas fa-child"></i></div>
+                    <h3>Ramah Kulawarga</h3>
+                    <p>Area dolanan bocah lan menu khusus bocah kanggo pengalaman kulawarga sing lengkap.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sambetan</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Kontak Kita</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> Jalan Kemasan No. 123, Surakarta, Jawa Tengah</p>
+                        <p><i class="fas fa-phone"></i> (0271) 456789</p>
+                        <p><i class="fas fa-envelope"></i> info@restojawi.com</p>
+                        <p><i class="fas fa-clock"></i> Buka saben dina jam 10.00 - 22.00 WIB</p>
+                    </div>
+                    <div class="map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.146899659298!2d110.8262143153555!3d-7.565861494545847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a16627ad11ab1%3A0xe7fe4e0454bc3095!2sSurakarta%2C%20Kota%20Surakarta%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1629876543210!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Kirim Pesen</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Asma</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Perkara</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesen</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Kirim Pesen</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Resto Jawi</h3>
+                    <p>Nguri-uri budaya Jawa liwat rasa kuliner tradhisional sing njlimet lan autentik.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Link Cepet</h3>
+                    <ul>
+                        <li><a href="#home">Njawi</a></li>
+                        <li><a href="#about">Babagan Resto</a></li>
+                        <li><a href="#menu">Dhaharan</a></li>
+                        <li><a href="#facilities">Prasarana</a></li>
+                        <li><a href="#contact">Sambetan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Jam Buka</h3>
+                    <ul>
+                        <li>Senin - Kamis: 10.00 - 22.00</li>
+                        <li>Jumat: 10.00 - 21.00</li>
+                        <li>Sabtu - Minggu: 09.00 - 23.00</li>
+                        <li>Tanggal Merah: 09.00 - 23.00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Langganan</h3>
+                    <p>Langganan newsletter kita kanggo informasi promo lan acara khusus.</p>
+                    <form id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" placeholder="Email sampeyan" required>
+                        </div>
+                        <button type="submit" class="btn">Langganan</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Resto Jawi. Kabeh hak dilindhungi. | Nguri-uri Budaya Jawa</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            setTimeout(function() {
+                loader.classList.add('hidden');
+            }, 1500);
+        });
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Jika elemen adalah menu-item atau facility-item, tambahkan delay untuk animasi berurutan
+                    if (entry.target.classList.contains('menu-item') || entry.target.classList.contains('facility-item')) {
+                        const items = document.querySelectorAll('.menu-item, .facility-item');
+                        items.forEach((item, index) => {
+                            if (item === entry.target) {
+                                setTimeout(() => {
+                                    item.classList.add('visible');
+                                }, index * 100);
+                            }
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Amati semua section dan item menu/fasilitas
+        document.querySelectorAll('section, .menu-item, .facility-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form submission (simulasi)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Matur nuwun sanget, pesen panjenengan wis kita terima. Kita bakal mangsuli sanalika.');
+            this.reset();
+        });
+
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Matur nuwun sampun langganan newsletter Resto Jawi.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
